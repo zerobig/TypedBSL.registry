@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/zerobig/TypedBSL.registry/main/schemas/package-entry.schema.json",
+  "title": "Запись пакета в каталоге TypedBSL (packages/<имя>.json)",
+  "description": "Одна запись на пакет: имя, описание, репозиторий и все опубликованные версии. Формат — docs/design/packages.md §2.3 в репозитории TypedBSL; те же правила проверяет scripts/validate.mjs.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["name", "description", "repository", "versions"],
+  "properties": {
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100,
+      "pattern": "^[A-Za-zА-Яа-яЁё0-9_.-]+$",
+      "description": "Имя пакета = имя файла без .json. Буквы, цифры, '-', '_', '.', без точки по краям."
+    },
+    "description": {
+      "type": "string",
+      "description": "Короткое описание для typedbsl package search и package list."
+    },
+    "repository": {
+      "type": "string",
+      "pattern": "^https://github\\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$",
+      "description": "Репозиторий-источник пакета; архив версии скачивается с codeload.github.com."
+    },
+    "versions": {
+      "type": "object",
+      "minProperties": 1,
+      "description": "Версия → коммит и contentHash. Опубликованные версии неизменяемы.",
+      "propertyNames": { "$ref": "#/$defs/versionKey" },
+      "additionalProperties": { "$ref": "#/$defs/versionDetails" }
+    }
+  },
+  "$defs": {
+    "versionKey": {
+      "type": "string",
+      "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(-[0-9A-Za-z.-]+)?$",
+      "description": "SemVer без build-метаданных: 0.5.0, 1.0.0-beta.2."
+    },
+    "versionDetails": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["commit", "contentHash"],
+      "properties": {
+        "commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$",
+          "description": "Коммит, к которому прибита версия (SHA-1, нижний регистр). Теги в репозитории-источнике могут быть любыми."
+        },
+        "path": {
+          "type": "string",
+          "pattern": "^(?!/)(?!.*(^|/)\\.\\.(/|$))[^\\\\]+$",
+          "description": "Подкаталог пакета в репозитории (если typedbsl.json не в корне)."
+        },
+        "contentHash": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "description": "sha256 канонического дерева каталога пакета; считает typedbsl package publish, в CI сверяется с архивом коммита."
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Суммарный размер файлов пакета, байт (справочно: у автора на Windows CRLF может дать больше)."
+        },
+        "files": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Число файлов пакета (в CI сверяется с архивом)."
+        }
+      }
+    }
+  }
+}

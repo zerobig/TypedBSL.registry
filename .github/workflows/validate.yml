@@ -1,0 +1,48 @@
+name: validate
+
+# Проверка PR каталога (docs/design/packages.md §2.3 в репозитории TypedBSL):
+#   1. packages/*.json — по правилам схемы записи;
+#   2. опубликованные версии неизменяемы (сравнение с базовой веткой PR);
+#   3. index.json совпадает с packages/*.json;
+#   4. contentHash и число файлов сходятся с архивом коммита на GitHub.
+# Локально то же самое: node scripts/validate.mjs --verify-hashes
+
+on:
+  pull_request:
+    paths:
+      - 'packages/**'
+      - 'index.json'
+      - 'schemas/**'
+      - 'scripts/**'
+      - '.github/workflows/validate.yml'
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Самопроверка портов contentHash и сравнения версий
+        run: node scripts/self-test.mjs
+
+      - name: Записи каталога, неизменяемость версий, index.json, contentHash
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          args=()
+          if [ -n "$BASE_REF" ]; then
+            git fetch --no-tags origin "+refs/heads/$BASE_REF:refs/remotes/origin/$BASE_REF"
+            args+=(--base-ref "origin/$BASE_REF")
+          fi
+          node scripts/validate.mjs "${args[@]}" --verify-hashes
