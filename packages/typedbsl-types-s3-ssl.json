@@ -1,0 +1,14 @@
+{
+  "name": "typedbsl-types-s3-ssl",
+  "description": "Внешняя декларация общего модуля s3_API (S3_SSL 2025.06.28.01, расширение БСП): 18 экспортов, 2 Record'а. Нужен TypedBSL >= 0.5.0-beta.",
+  "repository": "https://github.com/zerobig/TypedBSL.types",
+  "versions": {
+    "0.1.1": {
+      "commit": "cd5868c33ea1a27c1445a350f894d50b6f92613d",
+      "path": "s3_ssl",
+      "contentHash": "sha256:d4637e05746877943575f8af22d1d2476ae36af8e11f757de89774fe731d5b0b",
+      "size": 19897,
+      "files": 3
+    }
+  }
+}

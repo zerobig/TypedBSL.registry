@@ -1,0 +1,14 @@
+{
+  "name": "typedbsl-types-connector",
+  "description": "Внешняя декларация общего модуля КоннекторHTTP (Коннектор v2.6.0): 41 экспортная функция, 14 Record'ов. Нужен TypedBSL >= 0.5.0-beta.",
+  "repository": "https://github.com/zerobig/TypedBSL.types",
+  "versions": {
+    "0.1.1": {
+      "commit": "cd5868c33ea1a27c1445a350f894d50b6f92613d",
+      "path": "connector",
+      "contentHash": "sha256:65d76daf9f056afb984e8a60e4eed06224d6aab4c45fd4551814f38e35525672",
+      "size": 33971,
+      "files": 3
+    }
+  }
+}
