@@ -1,0 +1,14 @@
+{
+  "name": "typedbsl-types-bsp",
+  "description": "Внешние декларации общих модулей БСП 3.2.1.619: СтроковыеФункцииКлиентСервер и УправлениеКонтактнойИнформацией. Нужен TypedBSL >= 0.4.0-beta (СтроковыеФункцииКлиентСервер) / >= 0.5.0-beta (УправлениеКонтактнойИнформацией).",
+  "repository": "https://github.com/zerobig/TypedBSL.types",
+  "versions": {
+    "0.1.1": {
+      "commit": "cd5868c33ea1a27c1445a350f894d50b6f92613d",
+      "path": "bsp",
+      "contentHash": "sha256:1dd6907d4e6a81345e8ee4d30940b9609bc4bfa17b8fa63937cb1f3478a51b0b",
+      "size": 27710,
+      "files": 4
+    }
+  }
+}

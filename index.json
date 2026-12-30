@@ -1,4 +1,20 @@
 {
   "version": 1,
-  "packages": {}
+  "packages": {
+    "typedbsl-types-bsp": {
+      "latest": "0.1.1",
+      "description": "Внешние декларации общих модулей БСП 3.2.1.619: СтроковыеФункцииКлиентСервер и УправлениеКонтактнойИнформацией. Нужен TypedBSL >= 0.4.0-beta (СтроковыеФункцииКлиентСервер) / >= 0.5.0-beta (УправлениеКонтактнойИнформацией).",
+      "repository": "https://github.com/zerobig/TypedBSL.types"
+    },
+    "typedbsl-types-connector": {
+      "latest": "0.1.1",
+      "description": "Внешняя декларация общего модуля КоннекторHTTP (Коннектор v2.6.0): 41 экспортная функция, 14 Record'ов. Нужен TypedBSL >= 0.5.0-beta.",
+      "repository": "https://github.com/zerobig/TypedBSL.types"
+    },
+    "typedbsl-types-s3-ssl": {
+      "latest": "0.1.1",
+      "description": "Внешняя декларация общего модуля s3_API (S3_SSL 2025.06.28.01, расширение БСП): 18 экспортов, 2 Record'а. Нужен TypedBSL >= 0.5.0-beta.",
+      "repository": "https://github.com/zerobig/TypedBSL.types"
+    }
+  }
 }
